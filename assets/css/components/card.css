@@ -1,0 +1,352 @@
+/**
+ * 贺卡内容样式
+ * Card Content Styles
+ */
+
+/* ==================== 贺卡容器 Card Container ==================== */
+
+.card-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-overlay);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: var(--z-modal);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal);
+  padding: var(--spacing-md);
+}
+
+.card-container.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==================== 贺卡主体 Card Main ==================== */
+
+.card-main {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  background: var(--gradient-space);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  transform: scale(0.8);
+  opacity: 0;
+  transition: all 0.5s var(--ease-out);
+  overflow: hidden;
+}
+
+.card-container.active .card-main {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ==================== 贺卡头部 Card Header ==================== */
+
+.card-header {
+  position: relative;
+  padding: var(--spacing-xl) var(--spacing-2xl);
+  background: var(--gradient-glass);
+  border-bottom: 1px solid var(--color-glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-header-content {
+  flex: 1;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  color: var(--color-starlight);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 700;
+}
+
+.card-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.card-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-cold-white);
+  opacity: 0.8;
+}
+
+.card-occasion-tag {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  background: var(--color-glass);
+  border: 1px solid var(--color-warm-orange);
+  border-radius: var(--radius-sm);
+  color: var(--color-warm-orange);
+}
+
+.card-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-glass);
+  color: var(--color-starlight);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  flex-shrink: 0;
+}
+
+.card-close:hover {
+  background: var(--color-warm-orange);
+  transform: rotate(90deg);
+}
+
+/* ==================== 贺卡内容 Card Content ==================== */
+
+.card-body {
+  padding: var(--spacing-2xl);
+  max-height: calc(90vh - 200px);
+  overflow-y: auto;
+}
+
+.card-greeting {
+  font-size: var(--font-size-lg);
+  color: var(--color-warm-orange);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 500;
+}
+
+.card-content-text {
+  font-size: var(--font-size-lg);
+  line-height: 1.8;
+  color: var(--color-starlight);
+  white-space: pre-wrap;
+  margin-bottom: var(--spacing-xl);
+}
+
+.card-signature {
+  text-align: right;
+  font-size: var(--font-size-lg);
+  color: var(--color-cold-white);
+  font-style: italic;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-glass-border);
+}
+
+.card-postscript {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-glass);
+  border-left: 3px solid var(--color-warm-orange);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-cold-white);
+  font-style: italic;
+}
+
+/* ==================== 贺卡图片 Card Image ==================== */
+
+.card-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: var(--spacing-lg) 0;
+  box-shadow: var(--shadow-md);
+}
+
+/* ==================== 贺卡底部 Card Footer ==================== */
+
+.card-footer {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  background: var(--gradient-glass);
+  border-top: 1px solid var(--color-glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-keywords {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.card-keyword {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-cold-white);
+}
+
+.card-mood {
+  font-size: var(--font-size-sm);
+  color: var(--color-warm-orange);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.card-mood i {
+  font-size: var(--font-size-lg);
+}
+
+/* ==================== 装饰元素 Decorative Elements ==================== */
+
+.card-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.card-decoration-top-left {
+  top: 10px;
+  left: 10px;
+  font-size: 60px;
+  color: var(--color-warm-orange);
+}
+
+.card-decoration-bottom-right {
+  bottom: 10px;
+  right: 10px;
+  font-size: 60px;
+  color: var(--color-warm-orange);
+  transform: rotate(180deg);
+}
+
+/* ==================== 动画效果 Animations ==================== */
+
+@keyframes card-slide-in {
+  from {
+    transform: translateY(100px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.card-body {
+  animation: card-slide-in 0.6s var(--ease-out) 0.3s both;
+}
+
+/* ==================== 响应式 Responsive ==================== */
+
+@media (max-width: 768px) {
+  .card-main {
+    max-width: 95%;
+    max-height: 95vh;
+  }
+
+  .card-header {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .card-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .card-body {
+    padding: var(--spacing-lg) var(--spacing-md);
+    max-height: calc(95vh - 180px);
+  }
+
+  .card-greeting,
+  .card-content-text,
+  .card-signature {
+    font-size: var(--font-size-base);
+  }
+
+  .card-footer {
+    padding: var(--spacing-md);
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+  }
+
+  .card-close {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-container {
+    padding: var(--spacing-sm);
+  }
+
+  .card-header {
+    padding: var(--spacing-md);
+  }
+
+  .card-body {
+    padding: var(--spacing-md);
+  }
+
+  .card-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .card-greeting,
+  .card-content-text,
+  .card-signature {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ==================== 打印样式 Print Styles ==================== */
+
+@media print {
+  .card-container {
+    position: static;
+    background: white;
+  }
+
+  .card-main {
+    max-width: 100%;
+    border: 2px solid #333;
+    box-shadow: none;
+  }
+
+  .card-close {
+    display: none;
+  }
+
+  .card-content-text {
+    color: black;
+  }
+}
+
+/* ==================== 滚动条样式 Scrollbar ==================== */
+
+.card-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: var(--color-warm-orange);
+  border-radius: var(--radius-sm);
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cooper-gold);
+}

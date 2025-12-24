@@ -1,0 +1,20 @@
+{
+  "auth": {
+    "passwordHash": "b7e307660e1611cb42bcb28e4bb4a6465ccb5ec2e028ca4be8b84e8787929a38",
+    "hint": {
+      "question": "你的生日是什么？",
+      "answerFormat": "4位数字，如：0101"
+    },
+    "correctAnswer": "1113"
+  },
+  "session": {
+    "enabled": false,
+    "duration": 604800000
+  },
+  "site": {
+    "title": "小祁的星空励志空间",
+    "description": "一个温暖的个人空间，用于记录鼓励和祝福",
+    "author": "为小祁定制",
+    "version": "1.0.0"
+  }
+}

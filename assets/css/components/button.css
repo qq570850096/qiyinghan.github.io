@@ -1,0 +1,580 @@
+/**
+ * 按钮组件样式
+ * Button Component Styles
+ */
+
+/* ==================== 基础按钮 Base Button ==================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-starlight);
+  background: var(--gradient-warm);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(212, 123, 74, 0.4);
+}
+
+/* 波纹效果 */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 123, 74, 0.6);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================== 按钮尺寸 Button Sizes ==================== */
+
+.btn-sm {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.btn-lg {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: var(--font-size-lg);
+}
+
+.btn-xl {
+  padding: var(--spacing-xl) var(--spacing-3xl);
+  font-size: var(--font-size-xl);
+}
+
+/* ==================== 按钮变体 Button Variants ==================== */
+
+/* 主要按钮 */
+.btn-primary {
+  background: var(--gradient-warm);
+  box-shadow: 0 4px 15px rgba(212, 123, 74, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(212, 123, 74, 0.6);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: var(--color-glass);
+  border: 2px solid var(--color-glass-border);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: var(--color-warm-orange);
+  border-color: var(--color-warm-orange);
+  box-shadow: var(--shadow-glow);
+}
+
+/* 幽灵按钮 */
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--color-warm-orange);
+  color: var(--color-warm-orange);
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: var(--color-warm-orange);
+  color: var(--color-starlight);
+}
+
+/* 文本按钮 */
+.btn-text {
+  background: transparent;
+  color: var(--color-warm-orange);
+  box-shadow: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.btn-text:hover {
+  background: var(--color-glass);
+  color: var(--color-cooper-gold);
+}
+
+/* 图标按钮 */
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.btn-icon-sm {
+  width: 36px;
+  height: 36px;
+}
+
+.btn-icon-lg {
+  width: 56px;
+  height: 56px;
+}
+
+/* ==================== 按钮颜色 Button Colors ==================== */
+
+.btn-success {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.btn-success:hover {
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.btn-danger:hover {
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+}
+
+.btn-info {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.btn-info:hover {
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.btn-warning:hover {
+  box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+}
+
+/* ==================== 按钮组 Button Group ==================== */
+
+.btn-group {
+  display: inline-flex;
+  gap: var(--spacing-sm);
+}
+
+.btn-group-vertical {
+  flex-direction: column;
+}
+
+.btn-group .btn:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-group .btn:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* ==================== 浮动操作按钮 FAB ==================== */
+
+.fab {
+  position: fixed;
+  bottom: var(--spacing-2xl);
+  right: var(--spacing-2xl);
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--gradient-warm);
+  box-shadow: 0 8px 24px rgba(212, 123, 74, 0.5);
+  z-index: var(--z-dropdown);
+  transition: all var(--duration-normal);
+}
+
+.fab:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(212, 123, 74, 0.7);
+}
+
+.fab i {
+  font-size: var(--font-size-2xl);
+}
+
+/* ==================== 加载状态 Loading State ==================== */
+
+.btn-loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.btn-loading .btn-text {
+  opacity: 0;
+}
+
+.btn-loading .btn-spinner {
+  display: inline-block;
+}
+
+.btn-spinner {
+  display: none;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== 响应式 Responsive ==================== */
+
+@media (max-width: 768px) {
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+
+  .btn-lg {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-base);
+  }
+
+  .fab {
+    width: 56px;
+    height: 56px;
+    bottom: var(--spacing-xl);
+    right: var(--spacing-xl);
+  }
+
+  .fab i {
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* ==================== 特殊按钮 Special Buttons ==================== */
+
+/* 关闭按钮 */
+.btn-close {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-full);
+  color: var(--color-cold-white);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.btn-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-starlight);
+  transform: rotate(90deg);
+}
+
+/* 返回按钮 */
+.btn-back {
+  position: absolute;
+  top: var(--spacing-lg);
+  left: var(--spacing-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-md);
+  color: var(--color-cold-white);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  z-index: 10;
+}
+
+.btn-back:hover {
+  background: var(--color-warm-orange);
+  color: var(--color-starlight);
+  transform: translateX(-4px);
+}
+
+/* 贺卡右上角关闭按钮 - 半隐藏式 */
+.btn-card-close {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: rgba(10, 14, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  opacity: 0.4;
+}
+
+.btn-card-close:hover {
+  opacity: 1;
+  background: rgba(212, 123, 74, 0.9);
+  color: var(--color-starlight);
+  transform: rotate(90deg) scale(1.1);
+  border-color: rgba(212, 123, 74, 0.5);
+}
+
+.btn-card-close i {
+  font-size: var(--font-size-lg);
+}
+
+/* ==================== 徽章 Badge ==================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--color-warm-orange);
+  color: var(--color-starlight);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  line-height: 1;
+}
+
+.badge-small {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+.badge-pulse {
+  animation: badge-pulse-animation 1.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse-animation {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(212, 123, 74, 0.7);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(212, 123, 74, 0);
+  }
+}
+
+/* ==================== 触摸设备优化 Touch Device ==================== */
+
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .btn:active {
+    opacity: 0.8;
+  }
+}
+
+/* ==================== 邮筒按钮 Mailbox Button ==================== */
+
+.mailbox-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto var(--spacing-md) auto;
+  padding: 0 var(--spacing-md);
+}
+
+.mailbox-btn {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: var(--gradient-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mailbox-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-warm-orange);
+  box-shadow:
+    0 8px 24px rgba(212, 123, 74, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 123, 74, 0.15),
+    rgba(194, 151, 95, 0.15)
+  );
+}
+
+.mailbox-btn:hover::before {
+  opacity: 1;
+}
+
+.mailbox-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-warm);
+  opacity: 0;
+  transition: opacity var(--duration-normal);
+}
+
+.mailbox-btn:active {
+  transform: translateY(0);
+}
+
+.mailbox-icon {
+  font-size: clamp(32px, 5vw, 40px);
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.mailbox-btn:hover .mailbox-icon {
+  transform: scale(1.1);
+}
+
+.mailbox-text {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-starlight);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: color var(--duration-fast);
+}
+
+.mailbox-btn:hover .mailbox-text {
+  color: var(--color-warm-orange);
+}
+
+.badge-mailbox {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--gradient-warm);
+  color: var(--color-starlight);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  line-height: 24px;
+  box-shadow:
+    0 4px 12px rgba(212, 123, 74, 0.6),
+    0 0 0 3px var(--color-deep-space);
+  animation: badge-pulse-animation 2s ease-in-out infinite;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .mailbox-container {
+    padding: 0 var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .mailbox-btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .mailbox-icon {
+    font-size: clamp(28px, 6vw, 36px);
+  }
+
+  .mailbox-text {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .mailbox-container {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .mailbox-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .mailbox-icon {
+    font-size: 32px;
+  }
+
+  .mailbox-text {
+    font-size: var(--font-size-sm);
+  }
+
+  .badge-mailbox {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 20px;
+  }
+}

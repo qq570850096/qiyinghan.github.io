@@ -1,0 +1,259 @@
+/**
+ * 星空背景动画
+ * Starfield Background Animations
+ */
+
+/* ==================== CSS星星层 CSS Stars Layers ==================== */
+
+.stars-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+}
+
+/* 第一层星星（大星星，闪烁慢） */
+.stars-layer-1 {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 60px 70px, white, transparent),
+    radial-gradient(1px 1px at 50px 50px, white, transparent),
+    radial-gradient(1px 1px at 130px 80px, white, transparent),
+    radial-gradient(1px 1px at 140px 120px, white, transparent),
+    radial-gradient(2px 2px at 180px 40px, white, transparent),
+    radial-gradient(1px 1px at 110px 150px, white, transparent);
+  background-size: 200px 200px;
+  animation: twinkle-1 3s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+/* 第二层星星（中星星，闪烁中等） */
+.stars-layer-2 {
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, #ddd, transparent),
+    radial-gradient(1px 1px at 80px 10px, #ddd, transparent),
+    radial-gradient(1px 1px at 160px 40px, #ddd, transparent),
+    radial-gradient(1px 1px at 170px 110px, #ddd, transparent),
+    radial-gradient(1px 1px at 90px 130px, #ddd, transparent),
+    radial-gradient(1px 1px at 120px 90px, #ddd, transparent);
+  background-size: 150px 150px;
+  animation: twinkle-2 4s ease-in-out infinite 0.5s;
+  opacity: 0.6;
+}
+
+/* 第三层星星（小星星，闪烁快） */
+.stars-layer-3 {
+  background-image:
+    radial-gradient(1px 1px at 100px 90px, #bbb, transparent),
+    radial-gradient(1px 1px at 180px 50px, #bbb, transparent),
+    radial-gradient(1px 1px at 190px 140px, #bbb, transparent),
+    radial-gradient(1px 1px at 70px 170px, #bbb, transparent),
+    radial-gradient(1px 1px at 150px 20px, #bbb, transparent);
+  background-size: 250px 250px;
+  animation: twinkle-3 5s ease-in-out infinite 1s;
+  opacity: 0.4;
+}
+
+/* 闪烁动画 - 第一层 */
+@keyframes twinkle-1 {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* 闪烁动画 - 第二层 */
+@keyframes twinkle-2 {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* 闪烁动画 - 第三层 */
+@keyframes twinkle-3 {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* ==================== Canvas层 Canvas Layer ==================== */
+
+.starfield-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==================== 星云效果 Nebula Effect ==================== */
+
+.starfield-nebula {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    rgba(74, 62, 110, 0.2) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    ellipse at 70% 60%,
+    rgba(26, 109, 122, 0.15) 0%,
+    transparent 40%
+  );
+  opacity: 0.6;
+  animation: nebula-drift 60s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(20px, -20px);
+  }
+}
+
+/* ==================== 特殊星星效果 Special Stars ==================== */
+
+/* 脉冲星星 */
+.pulse-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 4px white,
+    0 0 8px white,
+    0 0 12px rgba(255, 255, 255, 0.5);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* 远景星星（非常小，几乎不动） */
+.distant-stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(0.5px 0.5px at 25% 25%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(0.5px 0.5px at 50% 75%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(0.5px 0.5px at 75% 50%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(0.5px 0.5px at 10% 90%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(0.5px 0.5px at 90% 10%, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 300px 300px;
+  opacity: 0.4;
+}
+
+/* ==================== 性能优化 Performance ==================== */
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .stars-layer-3 {
+    display: none;
+  }
+
+  .starfield-nebula {
+    animation: none;
+  }
+
+  .distant-stars {
+    display: none;
+  }
+}
+
+/* 低端设备优化 */
+@media (max-width: 480px) {
+  .stars-layer-2 {
+    animation-duration: 6s; /* 减慢动画 */
+  }
+
+  .stars-layer-1 {
+    animation-duration: 5s;
+  }
+}
+
+/* 横屏模式优化 */
+@media (max-height: 600px) and (orientation: landscape) {
+  .stars-layer-2,
+  .stars-layer-3 {
+    display: none;
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  .stars-layer-1,
+  .stars-layer-2,
+  .stars-layer-3,
+  .starfield-nebula,
+  .pulse-star {
+    animation: none !important;
+  }
+}
+
+/* ==================== 加载动画 Loading Animation ==================== */
+
+.starfield.loading {
+  opacity: 0;
+  animation: fadeInStarfield 1s ease-out forwards;
+}
+
+@keyframes fadeInStarfield {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==================== 辅助类 Helper Classes ==================== */
+
+/* 禁用星空背景 */
+.starfield.disabled .stars-layer,
+.starfield.disabled .starfield-canvas,
+.starfield.disabled .starfield-nebula {
+  display: none;
+}
+
+/* 降低亮度 */
+.starfield.dimmed {
+  opacity: 0.5;
+}
+
+/* 全速动画 */
+.starfield.full-speed .stars-layer-1 {
+  animation-duration: 2s;
+}
+
+.starfield.full-speed .stars-layer-2 {
+  animation-duration: 3s;
+}
+
+.starfield.full-speed .stars-layer-3 {
+  animation-duration: 4s;
+}

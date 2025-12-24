@@ -1,0 +1,417 @@
+/**
+ * 响应式样式
+ * Responsive Styles
+ * 移动优先设计，渐进增强
+ */
+
+/* ==================== 断点定义 Breakpoints ==================== */
+
+/*
+ * xs: < 576px   (手机竖屏)
+ * sm: >= 576px  (手机横屏)
+ * md: >= 768px  (平板竖屏)
+ * lg: >= 1024px (平板横屏 / 小型桌面)
+ * xl: >= 1440px (大型桌面)
+ */
+
+/* ==================== 小屏幕 (手机竖屏, < 576px) ==================== */
+
+/* 基础样式已经是移动优先，这里无需重复 */
+
+@media (max-width: 575px) {
+  /* 字体大小调整 */
+  :root {
+    --font-size-4xl: 2rem;
+    --font-size-3xl: 1.5rem;
+    --font-size-2xl: 1.25rem;
+  }
+
+  /* 间距调整 */
+  .page-content {
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  /* 容器调整 */
+  .container {
+    padding-left: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
+  }
+
+  /* 卡片调整 */
+  .card {
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+  }
+
+  /* 模态框调整 */
+  .modal {
+    max-width: 95%;
+    padding: var(--spacing-xl);
+  }
+
+  /* 头部调整 */
+  .header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .header-logo {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ==================== 中等屏幕 (手机横屏 / 平板竖屏, >= 576px) ==================== */
+
+@media (min-width: 576px) {
+  .container-sm {
+    max-width: 540px;
+  }
+
+  /* 网格系统 */
+  .grid-sm-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 按钮组 */
+  .btn-group-sm {
+    flex-direction: row;
+  }
+}
+
+/* ==================== 平板 (平板竖屏, >= 768px) ==================== */
+
+@media (min-width: 768px) {
+  /* 容器 */
+  .container-md {
+    max-width: 720px;
+  }
+
+  /* 语录卡片 */
+  .quote-card {
+    max-width: 600px;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+  }
+
+  /* 密码卡片 */
+  .password-card {
+    max-width: 500px;
+  }
+
+  /* 网格系统 */
+  .grid-md-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-md-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 头部 */
+  .header {
+    padding: var(--spacing-md) var(--spacing-2xl);
+  }
+
+  /* 模态框 */
+  .modal {
+    max-width: 600px;
+  }
+
+  /* 分类筛选器 */
+  .category-filter {
+    gap: var(--spacing-lg);
+  }
+
+  /* 按钮 */
+  .btn {
+    padding: var(--spacing-md) var(--spacing-2xl);
+  }
+}
+
+/* ==================== 桌面 (桌面显示器, >= 1024px) ==================== */
+
+@media (min-width: 1024px) {
+  /* 容器 */
+  .container-lg {
+    max-width: 960px;
+  }
+
+  /* 语录卡片 */
+  .quote-card {
+    max-width: 800px;
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+  }
+
+  /* 网格系统 */
+  .grid-lg-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-lg-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-lg-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 模态框 */
+  .modal {
+    max-width: 800px;
+  }
+
+  /* 分类筛选器 - 可选的侧边栏布局 */
+  .category-filter.sidebar {
+    position: fixed;
+    left: var(--spacing-xl);
+    top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    max-width: 200px;
+  }
+
+  /* 鼠标悬停效果增强 */
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* 平滑滚动 */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ==================== 宽屏 (大型桌面, >= 1440px) ==================== */
+
+@media (min-width: 1440px) {
+  /* 容器 */
+  .container {
+    max-width: 1200px;
+  }
+
+  /* 语录卡片 */
+  .quote-card {
+    max-width: 1000px;
+  }
+
+  /* 字体增大 */
+  .quote-content {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* ==================== 横屏模式优化 Landscape Mode ==================== */
+
+/* 手机横屏 */
+@media (max-height: 600px) and (orientation: landscape) {
+  .page-content {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .quote-card {
+    padding: var(--spacing-lg);
+  }
+
+  .quote-content {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .password-card {
+    padding: var(--spacing-lg);
+  }
+
+  .password-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* 简化星空背景 */
+  .stars-layer-2,
+  .stars-layer-3 {
+    display: none;
+  }
+}
+
+/* ==================== 打印样式 Print Styles ==================== */
+
+@media print {
+  /* 隐藏不需要的元素 */
+  .header,
+  .footer,
+  .category-filter,
+  .quote-controls,
+  .btn,
+  .fab,
+  .starfield {
+    display: none !important;
+  }
+
+  /* 调整背景 */
+  body {
+    background: white;
+    color: black;
+  }
+
+  .quote-card {
+    border: 2px solid #ccc;
+    background: white;
+    box-shadow: none;
+  }
+
+  .quote-content {
+    color: black;
+  }
+
+  /* 确保内容在一页内 */
+  .quote-card {
+    page-break-inside: avoid;
+  }
+}
+
+/* ==================== 高对比度模式 High Contrast Mode ==================== */
+
+@media (prefers-contrast: high) {
+  :root {
+    --color-starlight: #ffffff;
+    --color-deep-space: #000000;
+  }
+
+  .btn,
+  .card {
+    border: 2px solid currentColor;
+  }
+}
+
+/* ==================== 减少动画模式 Reduced Motion ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stars-layer-1,
+  .stars-layer-2,
+  .stars-layer-3 {
+    animation: none !important;
+  }
+}
+
+/* ==================== 暗色模式 Dark Mode ==================== */
+
+/* 系统已经是暗色主题，但可以为浅色模式做准备 */
+@media (prefers-color-scheme: light) {
+  /* 如果未来需要浅色模式，可以在这里添加 */
+  /* 目前保持暗色主题不变 */
+}
+
+/* ==================== 触摸设备优化 Touch Device ==================== */
+
+@media (hover: none) and (pointer: coarse) {
+  /* 增大可点击区域 */
+  .btn,
+  .category-btn,
+  .quote-tag {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 禁用悬停效果 */
+  .btn:hover,
+  .card:hover,
+  .category-btn:hover {
+    transform: none;
+  }
+
+  /* 点击反馈 */
+  .btn:active {
+    opacity: 0.8;
+  }
+
+  /* 简化动画 */
+  .stars-layer-3 {
+    display: none;
+  }
+
+  /* 禁用悬停提示 */
+  [title]:hover::after {
+    display: none;
+  }
+}
+
+/* ==================== 显示/隐藏工具类 Display Utilities ==================== */
+
+/* 仅在小屏幕显示 */
+.show-sm-down {
+  display: block;
+}
+
+@media (min-width: 576px) {
+  .show-sm-down {
+    display: none;
+  }
+}
+
+/* 仅在大屏幕显示 */
+.show-md-up {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .show-md-up {
+    display: block;
+  }
+}
+
+.show-lg-up {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .show-lg-up {
+    display: block;
+  }
+}
+
+/* 隐藏工具类 */
+.hide-sm-down {
+  display: block;
+}
+
+@media (max-width: 575px) {
+  .hide-sm-down {
+    display: none;
+  }
+}
+
+.hide-md-down {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .hide-md-down {
+    display: none;
+  }
+}
+
+/* ==================== 性能优化 Performance ==================== */
+
+/* 低端设备优化 */
+@media (max-width: 768px) {
+  /* 减少模糊效果 */
+  .glass-card {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  /* 简化阴影 */
+  .btn,
+  .card {
+    box-shadow: var(--shadow-md);
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "id": "card004",
+      "title": "🎄 圣诞双开门贺卡",
+      "date": "2025-12-25",
+      "occasion": "圣诞节",
+      "envelope": {
+        "color": "#b12a3a",
+        "pattern": "christmas",
+        "seal": "🎄",
+        "stamp": "🎅"
+      },
+      "template": "christmas-double-door",
+      "content": {
+        "englishTitle": "Merry Christmas",
+        "blessing": "亲爱的小祁，\n\n愿这个圣诞节把温暖、勇气和好运都送到你身边。\n愿你所期待的，都在路上；愿你所努力的，都有回响。\n愿你的每一天，都被爱与闪亮包围。\n\n圣诞快乐！",
+        "signature": "你的朋友"
+      },
+      "isNew": true,
+      "readAt": null,
+      "metadata": {
+        "mood": "欢快",
+        "keywords": ["圣诞", "祝福", "快乐"]
+      }
+    },
+    {
+      "id": "card001",
+      "title": "致高一的你",
+      "date": "2025-12-23",
+      "occasion": "日常鼓励",
+      "envelope": {
+        "color": "#d4a574",
+        "pattern": "stars",
+        "seal": "⭐",
+        "stamp": "🚀"
+      },
+      "content": {
+        "greeting": "亲爱的小祁，",
+        "body": "在这个特殊的时刻，我想对你说：\n\n高一的生活或许充满了压力和困惑，但请记住，每一个迷茫的瞬间，都是你在寻找自己的过程。就像《星际穿越》里说的，\"爱是唯一超越时间和空间维度的东西\"——我希望这份关心和鼓励，能够跨越时空，陪伴你度过每一个艰难时刻。\n\n你不需要立刻找到所有答案，也不需要成为别人眼中\"完美\"的样子。你只需要做你自己，一步一步地向前走。\n\n星空永远为你闪烁，而我也会一直在这里支持你。",
+        "signature": "永远支持你的朋友",
+        "postscript": "P.S. 记得累了就休息，困惑了就来这里看看。这个空间永远为你敞开。"
+      },
+      "isNew": false,
+      "readAt": "2025-12-23T10:30:00Z",
+      "metadata": {
+        "mood": "温暖",
+        "keywords": ["鼓励", "支持", "成长"]
+      }
+    },
+    {
+      "id": "card003",
+      "title": "关于内耗",
+      "date": "2025-10-20",
+      "occasion": "心理支持",
+      "envelope": {
+        "color": "#b8a89a",
+        "pattern": "simple",
+        "seal": "💝",
+        "stamp": "🌱"
+      },
+      "content": {
+        "greeting": "小祁，",
+        "body": "我知道你最近很累，不仅仅是身体上的累，更多的是心理上的疲惫。\n\n内耗是一件很辛苦的事情——你不断地质疑自己，不断地在心里打架，不断地消耗着本该用来生活的能量。\n\n但我想告诉你：这不是你的错。能够感受到内耗，说明你是一个敏感、细腻、有思考能力的人。这些特质，虽然让你现在很痛苦，但也会成为你未来的礼物。\n\n试着对自己温柔一点吧。不要逼着自己立刻\"变好\"，允许自己有脆弱的时刻，允许自己慢慢来。\n\n就像欧文·亚隆说的：\"生命的意义不在于被发现，而在于被创造。\"你正在创造属于自己的意义，虽然现在很艰难，但请相信，你正在走在正确的路上。",
+        "signature": "理解你的人",
+        "postscript": "P.S. 记得，你不需要为了任何人而改变。你已经很好了。"
+      },
+      "isNew": false,
+      "readAt": "2025-10-21T14:20:00Z",
+      "metadata": {
+        "mood": "温柔",
+        "keywords": ["内耗", "自我接纳", "温柔"]
+      }
+    }
+  ],
+  "settings": {
+    "maxDisplay": 20,
+    "sortBy": "date",
+    "order": "desc",
+    "enableNotifications": true,
+    "showNewBadge": true
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-12-23",
+    "totalCards": 3,
+    "unreadCards": 1
+  }
+}

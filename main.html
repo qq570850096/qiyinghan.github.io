@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="小祁的星空励志空间 - 每日励志语录">
+  <title>小祁的星空 | 励志语录</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/animations/background.css">
+  <link rel="stylesheet" href="assets/css/animations/envelope.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/quote.css">
+  <link rel="stylesheet" href="assets/css/components/envelope.css">
+  <link rel="stylesheet" href="assets/css/components/card.css">
+  <link rel="stylesheet" href="assets/css/components/christmas-card.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <style>
+    /* 页面加载动画 */
+    body {
+      opacity: 0;
+      transition: opacity 0.5s ease-out;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- 星空背景 Starfield Background -->
+  <div class="starfield loading" id="starfield">
+    <!-- CSS星星层 -->
+    <div class="stars-layer stars-layer-1"></div>
+    <div class="stars-layer stars-layer-2"></div>
+    <div class="stars-layer stars-layer-3"></div>
+    <!-- 远景星星 -->
+    <div class="distant-stars"></div>
+    <!-- 星云效果 -->
+    <div class="starfield-nebula"></div>
+    <!-- Canvas流星层 -->
+    <canvas class="starfield-canvas" id="starfieldCanvas"></canvas>
+  </div>
+
+  <!-- 头部导航 Header -->
+  <header class="header">
+    <div class="header-logo">
+      <i class="fas fa-star"></i>
+      小祁的星空
+    </div>
+  </header>
+
+  <!-- 主容器 Main Container -->
+  <div class="page">
+    <div class="page-content">
+      <!-- 邮筒按钮 Mailbox Button -->
+      <div class="mailbox-container">
+        <button class="mailbox-btn" id="cardsBtn" title="查看我的信箱">
+          <div class="mailbox-icon">📮</div>
+          <span class="mailbox-text">我的信箱</span>
+          <span class="badge badge-mailbox" id="cardsBadge">0</span>
+        </button>
+      </div>
+
+      <!-- 语录卡片容器 Quote Container -->
+      <div class="quote-container">
+        <!-- 语录卡片 Quote Card -->
+        <div class="quote-card" id="quoteCard">
+          <!-- 分类标签 Category Badge -->
+          <div class="quote-category" id="quoteCategory">
+            <i class="fas fa-star"></i>
+            <span>加载中...</span>
+          </div>
+
+          <!-- 语录内容 Quote Content -->
+          <div class="quote-content" id="quoteContent">
+            正在加载语录...
+          </div>
+
+          <!-- 语录作者 Quote Author -->
+          <div class="quote-author" id="quoteAuthor"></div>
+
+          <!-- 语录标签 Quote Tags -->
+          <div class="quote-tags" id="quoteTags"></div>
+        </div>
+
+        <!-- 控制按钮 Controls -->
+        <div class="quote-controls">
+          <button class="control-btn" id="refreshBtn">
+            <i class="fas fa-sync-alt"></i>
+            <span>换一句</span>
+          </button>
+        </div>
+
+        <!-- 提示文本 Hint Text -->
+        <div style="text-align: center; margin-top: var(--spacing-xl); color: var(--color-cold-white); opacity: 0.6; font-size: var(--font-size-sm);">
+          <p>💡 提示：点击"换一句"或按空格键获取新语录</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页脚 Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 小祁的星空励志空间 | Made with <i class="fas fa-heart" style="color: var(--color-warm-orange);"></i></p>
+      <p style="margin-top: var(--spacing-xs); font-size: var(--font-size-xs); opacity: 0.5;">
+        "我们仰望星空，思索我们在宇宙中的位置" —— 《星际穿越》
+      </p>
+    </footer>
+  </div>
+
+  <!-- 加载提示 Loading Indicator -->
+  <div id="loadingIndicator" class="hidden">
+    <div class="quote-loading">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>加载中...</p>
+    </div>
+  </div>
+
+  <!-- 贺卡模态框 Cards Modal -->
+  <div class="cards-modal" id="cardsModal">
+    <div class="cards-modal-overlay" id="cardsModalOverlay"></div>
+    <div class="cards-modal-content">
+      <!-- 模态框头部 -->
+      <div class="cards-modal-header">
+        <h2 class="cards-modal-title">
+          <i class="fas fa-envelope-open"></i>
+          我的贺卡
+        </h2>
+        <button class="btn-close" id="closeCardsModal" aria-label="关闭">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- 贺卡统计 -->
+      <div class="cards-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="totalCards">0</span>
+          <span class="stat-label">全部贺卡</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="unreadCards">0</span>
+          <span class="stat-label">未读贺卡</span>
+        </div>
+      </div>
+
+      <!-- 信封网格 -->
+      <div class="envelopes-grid" id="envelopesGrid">
+        <!-- 由JavaScript动态生成 -->
+      </div>
+
+      <!-- 空状态提示 -->
+      <div class="empty-state hidden" id="emptyState">
+        <i class="fas fa-inbox"></i>
+        <p>暂时还没有收到贺卡</p>
+        <p class="empty-hint">请耐心等待，美好的祝福正在路上</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 贺卡详情模态框 Card Detail Modal -->
+  <div class="card-modal" id="cardModal">
+    <div class="card-modal-overlay" id="cardModalOverlay"></div>
+    <div class="card-modal-content">
+      <!-- 关闭按钮 -->
+      <button class="btn-card-close" id="backToCards" aria-label="关闭">
+        <i class="fas fa-times"></i>
+      </button>
+      <!-- 贺卡主体 -->
+      <div class="card-main" id="cardDetail">
+        <!-- 由JavaScript动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="assets/js/utils/crypto.js"></script>
+  <script src="assets/js/modules/auth.js"></script>
+  <script src="assets/js/modules/quotes.js"></script>
+  <script src="assets/js/modules/cards.js"></script>
+  <script src="assets/js/modules/background.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app-cards.js"></script>
+
+  <!-- 初始化星空背景 -->
+  <script>
+    // 页面加载后初始化星空背景
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarfield('starfieldCanvas', {
+        meteorFrequency: 0.008,
+        meteorSpeed: { min: 4, max: 10 },
+        meteorLength: { min: 30, max: 100 }
+      });
+    });
+  </script>
+</body>
+</html>

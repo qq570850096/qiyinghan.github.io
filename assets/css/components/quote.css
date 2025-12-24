@@ -1,0 +1,425 @@
+/**
+ * 语录卡片样式
+ * Quote Card Styles
+ */
+
+/* ==================== 语录容器 Quote Container ==================== */
+
+.quote-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* ==================== 语录卡片 Quote Card ==================== */
+
+.quote-card {
+  background: var(--gradient-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3xl) var(--spacing-2xl);
+  box-shadow:
+    var(--shadow-xl),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-out);
+  animation: fadeIn 0.8s var(--ease-out) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 卡片发光效果 */
+.quote-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-warm);
+  opacity: 0;
+  transition: opacity var(--duration-normal);
+}
+
+.quote-card:hover::before {
+  opacity: 1;
+}
+
+/* ==================== 分类标签 Category Badge ==================== */
+
+.quote-category {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-lg);
+  transition: all var(--duration-fast);
+}
+
+.quote-category i {
+  font-size: var(--font-size-sm);
+}
+
+/* 分类颜色变体 */
+.quote-category.academic-pressure {
+  background: rgba(74, 144, 226, 0.2);
+  color: #4A90E2;
+  border: 1px solid rgba(74, 144, 226, 0.3);
+}
+
+.quote-category.self-doubt {
+  background: rgba(226, 74, 144, 0.2);
+  color: #E24A90;
+  border: 1px solid rgba(226, 74, 144, 0.3);
+}
+
+.quote-category.future-confusion {
+  background: rgba(155, 89, 182, 0.2);
+  color: #9B59B6;
+  border: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+.quote-category.daily-encourage {
+  background: rgba(243, 156, 18, 0.2);
+  color: #F39C12;
+  border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+.quote-category.existence-thinking {
+  background: rgba(26, 188, 156, 0.2);
+  color: #1ABC9C;
+  border: 1px solid rgba(26, 188, 156, 0.3);
+}
+
+/* ==================== 语录内容 Quote Content ==================== */
+
+.quote-content {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  line-height: 1.8;
+  color: var(--color-starlight);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  padding: 0 var(--spacing-lg);
+}
+
+.quote-content::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--color-warm-orange);
+  opacity: 0.2;
+  line-height: 1;
+}
+
+.quote-content::after {
+  content: '"';
+  position: absolute;
+  bottom: -40px;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--color-warm-orange);
+  opacity: 0.2;
+  line-height: 1;
+}
+
+/* ==================== 语录作者 Quote Author ==================== */
+
+.quote-author {
+  text-align: right;
+  font-size: var(--font-size-lg);
+  color: var(--color-cold-white);
+  font-style: italic;
+  opacity: 0.8;
+  margin-bottom: var(--spacing-xl);
+}
+
+.quote-author::before {
+  content: '—— ';
+}
+
+.quote-author:empty {
+  display: none;
+}
+
+/* ==================== 语录标签 Quote Tags ==================== */
+
+.quote-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-glass-border);
+}
+
+.quote-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-cold-white);
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-full);
+  transition: all var(--duration-fast);
+}
+
+.quote-tag:hover {
+  background: var(--color-warm-orange);
+  color: var(--color-deep-space);
+  border-color: var(--color-warm-orange);
+  transform: translateY(-1px);
+}
+
+.quote-tag::before {
+  content: '#';
+  margin-right: 2px;
+  opacity: 0.6;
+}
+
+/* ==================== 分类筛选器 Category Filter ==================== */
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-bottom: var(--spacing-2xl);
+  padding: 0 var(--spacing-md);
+}
+
+.category-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-starlight);
+  background: var(--color-glass);
+  border: 2px solid var(--color-glass-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.category-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: var(--color-warm-orange);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  z-index: -1;
+}
+
+.category-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.category-btn:hover::before {
+  width: 200%;
+  height: 200%;
+}
+
+.category-btn.active {
+  background: var(--gradient-warm);
+  border-color: var(--color-warm-orange);
+  color: var(--color-starlight);
+  box-shadow: var(--shadow-glow);
+}
+
+.category-btn i {
+  font-size: var(--font-size-lg);
+}
+
+/* ==================== 控制按钮区域 Controls ==================== */
+
+.quote-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-2xl);
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-starlight);
+  background: var(--gradient-warm);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(212, 123, 74, 0.4);
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.control-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 123, 74, 0.6);
+}
+
+.control-btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+.control-btn i {
+  font-size: var(--font-size-xl);
+}
+
+/* 次要按钮样式 */
+.control-btn.secondary {
+  background: var(--color-glass);
+  border: 2px solid var(--color-glass-border);
+  box-shadow: none;
+}
+
+.control-btn.secondary:hover {
+  background: var(--color-warm-orange);
+  border-color: var(--color-warm-orange);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ==================== 加载状态 Loading State ==================== */
+
+.quote-loading {
+  text-align: center;
+  padding: var(--spacing-3xl);
+  color: var(--color-cold-white);
+}
+
+.quote-loading i {
+  font-size: var(--font-size-4xl);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== 响应式 Responsive ==================== */
+
+@media (max-width: 768px) {
+  .quote-container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .quote-card {
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+
+  .quote-content {
+    font-size: var(--font-size-xl);
+    padding: 0 var(--spacing-sm);
+  }
+
+  .quote-content::before,
+  .quote-content::after {
+    font-size: 60px;
+  }
+
+  .quote-content::before {
+    top: -15px;
+  }
+
+  .quote-content::after {
+    bottom: -30px;
+  }
+
+  .quote-author {
+    font-size: var(--font-size-base);
+  }
+
+  .category-filter {
+    gap: var(--spacing-sm);
+  }
+
+  .category-btn {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .quote-controls {
+    flex-direction: column;
+  }
+
+  .control-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-content {
+    font-size: var(--font-size-lg);
+  }
+
+  .quote-content::before,
+  .quote-content::after {
+    font-size: 40px;
+  }
+
+  .category-btn span {
+    display: none;
+  }
+
+  .category-btn i {
+    margin: 0;
+  }
+}
